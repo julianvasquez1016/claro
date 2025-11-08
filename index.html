@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <title>Claro Colombia - Conectamos tu mundo</title>
+  
+
+  <style>
+    :root {
+      --claro-red: #e60012;
+      --gray-light: #f9f9f9;
+      --gray-dark: #333;
+      --radius: 12px;
+      --shadow: 0 5px 15px rgba(0,0,0,0.1);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--gray-light);
+      color: var(--gray-dark);
+    }
+
+    header {
+      background: var(--claro-red);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 0.8rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('https://www.claro.com.co/static/claro/img/home/banner-hogar.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .card img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: var(--claro-red);
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 40px;
+    }
+
+    /* Chatbot */
+    .chatbot-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--claro-red);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      width: 320px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: var(--claro-red);
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+    }
+
+    .chat-input button {
+      background: var(--claro-red);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    .bot {
+      background: #eee;
+      align-self: flex-start;
+    }
+
+    .user {
+      background: var(--claro-red);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Claro Colombia</h1>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#planes">Planes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Conectamos tu mundo</h2>
+    <p>Internet, TV, telefonía móvil y mucho más con la red número uno de Colombia.</p>
+  </section>
+
+  <section id="servicios">
+    <h2>Servicios Claro</h2>
+    <div class="servicios">
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="Móvil">
+        <h3>Móvil</h3>
+        <p>Planes de voz y datos con cobertura nacional e internacional.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Hogar">
+        <h3>Hogar</h3>
+        <p>Internet, televisión y telefonía fija para tu hogar con la mejor velocidad.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" alt="Empresas">
+        <h3>Empresas</h3>
+        <p>Soluciones tecnológicas y de conectividad para tu negocio.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Claro Colombia. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Chatbot -->
+  <button class="chatbot-btn" id="chatToggle">💬</button>
+
+  <div class="chatbot-window" id="chatWindow">
+    <div class="chat-header">Asistente Claro 🤖</div>
+    <div class="chat-body" id="chatBody">
+      <div class="message bot">¡Hola! Soy tu asistente virtual de Claro. ¿En qué puedo ayudarte hoy?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." />
+      <button id="sendBtn">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('chatToggle');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    toggle.addEventListener('click', () => {
+      chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    function addMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', sender);
+      msg.textContent = text;
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function botReply(userMsg) {
+      const responses = {
+        "hola": "¡Hola! 👋 Soy el asistente de Claro. ¿Deseas conocer nuestros planes móviles o de hogar?",
+        "planes": "Tenemos planes desde $30.000 al mes con gigas ilimitadas y minutos a todo destino.",
+        "internet": "Nuestro Internet hogar ofrece velocidades de hasta 500 Mbps. ¿Te gustaría más información?",
+        "gracias": "¡Con gusto! 😊 Si necesitas más ayuda, estoy aquí.",
+        "default": "No estoy seguro de eso 🤔, pero puedo ofrecerte información sobre nuestros planes y servicios."
+      };
+      const lower = userMsg.toLowerCase();
+      const reply = responses[lower] || responses["default"];
+      setTimeout(() => addMessage(reply, "bot"), 800);
+    }
+
+    sendBtn.addEventListener('click', () => {
+      const text = chatInput.value.trim();
+      if (text) {
+        addMessage(text, "user");
+        botReply(text);
+        chatInput.value = "";
+      }
+    });
+
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === "Enter") sendBtn.click();
+    });
+  </script>
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://idolisingly-mammalogical-amy.ngrok-free.dev/webhook/fa09769e-0e71-47ec-9af5-a715cad0037b/chat'
+	});
+</script>
+    </body> </html>
